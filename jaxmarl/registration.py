@@ -1,35 +1,63 @@
-from .environments import (
-    SimpleMPE,
-    SimpleTagMPE,
-    SimpleWorldCommMPE,
-    SimpleSpreadMPE,
-    SimpleCryptoMPE,
-    SimpleSpeakerListenerMPE,
-    SimpleFacmacMPE,
-    SimpleFacmacMPE3a,
-    SimpleFacmacMPE6a,
-    SimpleFacmacMPE9a,
-    SimplePushMPE,
-    SimpleAdversaryMPE,
-    SimpleReferenceMPE,
-    SMAX,
-    HeuristicEnemySMAX,
-    LearnedPolicyEnemySMAX,
-    SwitchRiddle,
-    Ant,
-    Humanoid,
-    Hopper,
-    Walker2d,
-    HalfCheetah,
-    InTheGrid,
-    InTheGrid_2p,
-    InTheMatrix,
-    Hanabi,
-    Overcooked,
-    OvercookedV2,
-    CoinGame,
-    JaxNav,
-)
+# Import only core/available environments - skip if dependencies missing
+from .environments import JaxNav
+
+# Optional imports - define as None if not available
+SimpleMPE = SimpleTagMPE = SimpleWorldCommMPE = SimpleSpreadMPE = None
+SimpleCryptoMPE = SimpleSpeakerListenerMPE = SimpleFacmacMPE = None
+SimpleFacmacMPE3a = SimpleFacmacMPE6a = SimpleFacmacMPE9a = None
+SimplePushMPE = SimpleAdversaryMPE = SimpleReferenceMPE = None
+SMAX = HeuristicEnemySMAX = LearnedPolicyEnemySMAX = None
+SwitchRiddle = None
+Ant = Humanoid = Hopper = Walker2d = HalfCheetah = None
+InTheGrid = InTheGrid_2p = InTheMatrix = None
+Hanabi = None
+Overcooked = OvercookedV2 = None
+CoinGame = None
+
+try:
+    from .environments import (
+        SimpleMPE, SimpleTagMPE, SimpleWorldCommMPE, SimpleSpreadMPE,
+        SimpleCryptoMPE, SimpleSpeakerListenerMPE, SimpleFacmacMPE,
+        SimpleFacmacMPE3a, SimpleFacmacMPE6a, SimpleFacmacMPE9a,
+        SimplePushMPE, SimpleAdversaryMPE, SimpleReferenceMPE,
+    )
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import SMAX, HeuristicEnemySMAX, LearnedPolicyEnemySMAX
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import SwitchRiddle
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import Ant, Humanoid, Hopper, Walker2d, HalfCheetah
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import InTheGrid, InTheGrid_2p, InTheMatrix
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import Hanabi
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import Overcooked, OvercookedV2
+except (ImportError, AttributeError):
+    pass
+
+try:
+    from .environments import CoinGame
+except (ImportError, AttributeError):
+    pass
 
 
 
